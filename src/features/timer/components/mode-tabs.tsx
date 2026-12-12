@@ -8,7 +8,7 @@ export default function ModeTabs({ mode, onSelectMode }: IModeTabsProps) {
     <div
       role='group'
       aria-label='Modo do timer'
-      className='flex flex-wrap justify-center gap-1 rounded-full bg-surface p-1'
+      className='grid w-full max-w-sm grid-cols-3 gap-1 rounded-full bg-surface p-1 sm:w-auto sm:max-w-none'
     >
       {MODES.map(item => (
         <button
@@ -16,7 +16,7 @@ export default function ModeTabs({ mode, onSelectMode }: IModeTabsProps) {
           type='button'
           aria-pressed={item === mode}
           onClick={() => onSelectMode(item)}
-          className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm transition-colors sm:px-4 ${
+          className={`flex flex-col items-center justify-center gap-1.5 rounded-full px-2 py-2.5 text-xs transition-colors sm:flex-row sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
             item === mode
               ? 'bg-surface-hover text-text'
               : 'text-text-muted hover:text-text'
