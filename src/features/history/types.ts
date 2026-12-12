@@ -8,6 +8,7 @@ export type IHistoryStore = Readonly<Record<string, IHistoryEntry>>;
 export type IHistoryDay = {
   readonly key: string;
   readonly label: string;
+  readonly weekday: string;
   readonly sessions: number;
   readonly minutes: number;
 };
@@ -15,5 +16,7 @@ export type IHistoryDay = {
 export type IHistoryPresentation = {
   readonly today: IHistoryDay;
   readonly days: readonly IHistoryDay[];
-  readonly totalSessions: number;
+  readonly todayCaption: string;
+  readonly weekCaption: string;
+  readonly isEmpty: boolean;
 };

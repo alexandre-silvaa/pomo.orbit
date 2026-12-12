@@ -1,29 +1,51 @@
+import StarMap from './components/star-map';
 import type { IHistoryPresentation } from './types';
 
 export default function HistoryPresentation({
   today,
   days,
-  totalSessions,
+  todayCaption,
+  weekCaption,
+  isEmpty,
 }: IHistoryPresentation) {
   return (
-    <section className='flex w-full max-w-md flex-col gap-5 rounded-card border border-border bg-surface p-4 sm:p-6'>
-      <h1 className='text-2xl font-semibold'>Histórico</h1>
-      <p>
-        Hoje: <strong>{today.sessions}</strong> focos ({today.minutes} min)
-      </p>
-      <p className='text-text-muted'>
-        Últimos 7 dias: {totalSessions} focos concluídos
-      </p>
-      <ul className='flex flex-col divide-y divide-border'>
-        {days.map(day => (
-          <li key={day.key} className='flex justify-between py-2'>
-            <span className='capitalize'>{day.label}</span>
-            <span className='text-text-muted'>
-              {day.sessions} focos · {day.minutes} min
-            </span>
-          </li>
-        ))}
-      </ul>
+    <section className='flex w-full max-w-2xl flex-col gap-8'>
+      <div>
+        <h1 className='font-display text-3xl font-bold'>Histórico</h1>
+        <p className='mt-5 flex items-baseline gap-3'>
+          <span className='font-display text-7xl font-bold text-atmosphere tabular-nums'>
+            {today.sessions}
+          </span>
+          <span className='text-text-muted'>{todayCaption}</span>
+        </p>
+        <p className='mt-1 text-sm text-text-muted'>{weekCaption}</p>
+      </div>
+
+      <StarMap days={days} />
+
+      {isEmpty && (
+        <p>Nenhum foco por aqui. Inicie um timer para marcar a primeira estrela.</p>
+      )}
+
+      <table className='sr-only'>
+        <caption>Focos concluídos nos últimos dias</caption>
+        <thead>
+          <tr>
+            <th scope='col'>Dia</th>
+            <th scope='col'>Focos</th>
+            <th scope='col'>Minutos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {days.map(day => (
+            <tr key={day.key}>
+              <th scope='row'>{day.label}</th>
+              <td>{day.sessions}</td>
+              <td>{day.minutes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }

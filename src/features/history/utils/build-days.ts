@@ -3,10 +3,13 @@ import type { IHistoryDay, IHistoryStore } from '../types';
 
 const formatLabel = (date: Date) =>
   date.toLocaleDateString('pt-BR', {
-    weekday: 'short',
+    weekday: 'long',
     day: '2-digit',
     month: '2-digit',
   });
+
+const formatWeekday = (date: Date) =>
+  date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
 
 export function buildDays(
   history: IHistoryStore,
@@ -20,6 +23,7 @@ export function buildDays(
     return {
       key,
       label: formatLabel(date),
+      weekday: formatWeekday(date),
       sessions: entry?.sessions ?? 0,
       minutes: entry?.minutes ?? 0,
     };

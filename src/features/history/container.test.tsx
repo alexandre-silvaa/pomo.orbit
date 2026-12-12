@@ -9,11 +9,12 @@ describe('HistoryContainer', () => {
     render(<HistoryContainer />);
 
     expect(screen.getByRole('heading', { name: 'Histórico' })).toBeInTheDocument();
-    expect(screen.getByText(/Hoje:/)).toHaveTextContent('Hoje: 2 focos (50 min)');
+    expect(screen.getByText('focos hoje · 50 min')).toBeInTheDocument();
   });
 
   it('mostra zeros sem histórico', () => {
     render(<HistoryContainer />);
-    expect(screen.getByText(/Hoje:/)).toHaveTextContent('Hoje: 0 focos (0 min)');
+    expect(screen.getByText('focos hoje · 0 min')).toBeInTheDocument();
+    expect(screen.getByText(/primeira estrela/)).toBeInTheDocument();
   });
 });
