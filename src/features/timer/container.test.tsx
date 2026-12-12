@@ -18,7 +18,7 @@ describe('TimerContainer', () => {
   it('mostra o foco parado em 25:00', () => {
     renderScreen();
     expect(screen.getByRole('timer')).toHaveTextContent('25:00');
-    expect(screen.getByRole('button', { name: 'Iniciar' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Iniciar foco' })).toBeInTheDocument();
   });
 
   it('troca de modo', async () => {
@@ -31,7 +31,7 @@ describe('TimerContainer', () => {
   it('alterna entre iniciar, pausar e continuar', async () => {
     const user = userEvent.setup();
     renderScreen();
-    await user.click(screen.getByRole('button', { name: 'Iniciar' }));
+    await user.click(screen.getByRole('button', { name: 'Iniciar foco' }));
     await user.click(screen.getByRole('button', { name: 'Pausar' }));
     expect(screen.getByRole('button', { name: 'Continuar' })).toBeInTheDocument();
   });
@@ -40,7 +40,7 @@ describe('TimerContainer', () => {
     vi.useFakeTimers();
     try {
       renderScreen();
-      act(() => screen.getByRole('button', { name: 'Iniciar' }).click());
+      act(() => screen.getByRole('button', { name: 'Iniciar foco' }).click());
       act(() => vi.advanceTimersByTime(25 * 60_000 + 500));
 
       expect(screen.getByText('Focos concluídos: 1')).toBeInTheDocument();

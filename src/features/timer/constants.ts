@@ -8,14 +8,15 @@ export const MODE_LABELS: Record<TimerMode, string> = {
   long: 'Pausa longa',
 };
 
-export const TOGGLE_LABELS: Record<TimerStatus, string> = {
-  idle: 'Iniciar',
-  running: 'Pausar',
-  paused: 'Continuar',
+// Cada modo é um corpo celeste: sol (foco), lua (pausa curta) e planeta (pausa longa).
+export const MODE_BODY_CLASS: Record<TimerMode, string> = {
+  focus: 'size-5 bg-sun',
+  short: 'size-3 bg-ice',
+  long: 'size-4 bg-aurora',
 };
 
-export const MODE_STROKE_CLASS: Record<TimerMode, string> = {
-  focus: 'stroke-primary',
-  short: 'stroke-success',
-  long: 'stroke-info',
-};
+export function getToggleLabel(status: TimerStatus, mode: TimerMode): string {
+  if (status === 'running') return 'Pausar';
+  if (status === 'paused') return 'Continuar';
+  return mode === 'focus' ? 'Iniciar foco' : 'Iniciar pausa';
+}

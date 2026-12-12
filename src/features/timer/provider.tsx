@@ -26,6 +26,11 @@ export default function TimerProvider({
   const { status, mode, timeLeftMs } = timer;
 
   useEffect(() => {
+    // O CSS global usa o modo para trocar a cor da atmosfera da tela.
+    document.documentElement.dataset.mode = mode;
+  }, [mode]);
+
+  useEffect(() => {
     document.title =
       status === 'running'
         ? `${formatTime(timeLeftMs)} · ${MODE_LABELS[mode]}`
