@@ -8,10 +8,11 @@ export const MODE_LABELS: Record<TimerMode, string> = {
   long: 'Pausa longa',
 };
 
-// Cada modo é um corpo celeste: sol (foco), lua (pausa curta) e planeta (pausa longa).
+// Cada modo tem a sua cor: sol (foco), gelo (pausa curta) e aurora (pausa longa).
+// Todos com o mesmo tamanho, para os rótulos ficarem alinhados.
 export const MODE_BODY_CLASS: Record<TimerMode, string> = {
-  focus: 'size-5 bg-sun',
-  short: 'size-3 bg-ice',
+  focus: 'size-4 bg-sun',
+  short: 'size-4 bg-ice',
   long: 'size-4 bg-aurora',
 };
 
