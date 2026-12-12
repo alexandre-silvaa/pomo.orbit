@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Cores */
+  --color-background: #0a0c1b;
+  --color-surface: #141833;
+  --color-surface-hover: #1d2247;
+  --color-border: #2a3063;
+  --color-text: #e9ebff;
+  --color-text-muted: #9ba2d1;
+  --color-primary: #8b6cff;
+  --color-primary-hover: #a189ff;
+  --color-on-primary: #0a0c1b;
+  --color-success: #3ddc97;
+  --color-info: #5cc8ff;
+  --color-error: #ff7088;
+
+  /* Fontes */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Raios e sombras */
+  --radius-card: 1.25rem;
+  --shadow-glow: 0 0 60px -10px rgb(139 108 255 / 0.45);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 12%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 40% 70%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 82%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 88%, #fff6 50%, transparent 51%),
+      radial-gradient(ellipse at 50% -10%, #2a1d6b 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-hover);
+    outline-offset: 2px;
+  }
+}
