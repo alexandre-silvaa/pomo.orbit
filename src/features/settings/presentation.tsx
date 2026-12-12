@@ -4,6 +4,7 @@
 
 import Button from '@/shared/components/button';
 import Field from '@/shared/components/field';
+import Toggle from '@/shared/components/toggle';
 import type { ISettingsPresentation } from './types';
 
 export default function SettingsPresentation({
@@ -19,44 +20,52 @@ export default function SettingsPresentation({
     <form
       onSubmit={onSubmit}
       noValidate
-      className='flex w-full max-w-md flex-col gap-5 rounded-card border border-border bg-surface p-4 sm:p-6'
+      className='flex w-full max-w-md flex-col gap-8'
     >
-      <h1 className='text-2xl font-semibold'>Configurações</h1>
-      <Field
-        label='Foco (minutos)'
-        type='number'
-        error={errors.focusMinutes?.message}
-        {...register('focusMinutes', number)}
+      <h1 className='font-display text-3xl font-bold'>Configurações</h1>
+
+      <fieldset className='flex flex-col gap-5'>
+        <legend className='mb-4 font-display text-lg font-semibold'>
+          Duração
+        </legend>
+        <Field
+          label='Foco (minutos)'
+          type='number'
+          error={errors.focusMinutes?.message}
+          {...register('focusMinutes', number)}
+        />
+        <Field
+          label='Pausa curta (minutos)'
+          type='number'
+          error={errors.shortBreakMinutes?.message}
+          {...register('shortBreakMinutes', number)}
+        />
+        <Field
+          label='Pausa longa (minutos)'
+          type='number'
+          error={errors.longBreakMinutes?.message}
+          {...register('longBreakMinutes', number)}
+        />
+        <Field
+          label='Focos até a pausa longa'
+          type='number'
+          error={errors.cyclesBeforeLongBreak?.message}
+          {...register('cyclesBeforeLongBreak', number)}
+        />
+      </fieldset>
+
+      <Toggle
+        label='Iniciar o próximo ciclo automaticamente'
+        {...register('autoStart')}
       />
-      <Field
-        label='Pausa curta (minutos)'
-        type='number'
-        error={errors.shortBreakMinutes?.message}
-        {...register('shortBreakMinutes', number)}
-      />
-      <Field
-        label='Pausa longa (minutos)'
-        type='number'
-        error={errors.longBreakMinutes?.message}
-        {...register('longBreakMinutes', number)}
-      />
-      <Field
-        label='Focos até a pausa longa'
-        type='number'
-        error={errors.cyclesBeforeLongBreak?.message}
-        {...register('cyclesBeforeLongBreak', number)}
-      />
-      <label className='flex items-center gap-3'>
-        <input type='checkbox' {...register('autoStart')} />
-        Iniciar o próximo ciclo automaticamente
-      </label>
-      <div className='flex items-center gap-3'>
+
+      <div className='flex flex-wrap items-center gap-3'>
         <Button type='submit'>Salvar</Button>
         <Button variant='ghost' onClick={onReset}>
           Restaurar padrão
         </Button>
         {saved && (
-          <span role='status' className='text-sm text-success'>
+          <span role='status' className='text-sm text-ice'>
             Salvo!
           </span>
         )}
