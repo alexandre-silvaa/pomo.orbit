@@ -6,9 +6,9 @@ type IButtonProps = ComponentPropsWithRef<'button'> & {
 
 const VARIANTS = {
   primary:
-    'bg-primary text-on-primary hover:bg-primary-hover shadow-glow font-semibold',
+    'bg-atmosphere text-ink font-semibold shadow-glow hover:brightness-110',
   ghost:
-    'bg-transparent text-text border border-border hover:bg-surface-hover',
+    'border border-border bg-transparent text-text hover:bg-surface-hover',
 };
 
 export default function Button({
@@ -20,7 +20,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`rounded-full px-6 py-3 transition-colors disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+      className={`rounded-full px-7 py-3.5 transition disabled:opacity-40 disabled:shadow-none ${VARIANTS[variant]} ${className}`}
       {...rest}
     />
   );
