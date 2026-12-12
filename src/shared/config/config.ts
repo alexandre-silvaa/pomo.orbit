@@ -1,5 +1,5 @@
 const config = {
-  APP_NAME: 'Pomorbit',
+  APP_NAME: 'pomo.orbit',
   STORAGE: {
     SETTINGS: 'pomo-space:settings',
     HISTORY: 'pomo-space:history',
