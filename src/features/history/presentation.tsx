@@ -6,7 +6,7 @@ export default function HistoryPresentation({
   totalSessions,
 }: IHistoryPresentation) {
   return (
-    <section className='flex w-full max-w-md flex-col gap-5 rounded-card border border-border bg-surface p-6'>
+    <section className='flex w-full max-w-md flex-col gap-5 rounded-card border border-border bg-surface p-4 sm:p-6'>
       <h1 className='text-2xl font-semibold'>Histórico</h1>
       <p>
         Hoje: <strong>{today.sessions}</strong> focos ({today.minutes} min)

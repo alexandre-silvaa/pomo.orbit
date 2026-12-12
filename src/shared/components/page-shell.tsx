@@ -9,17 +9,19 @@ const LINKS = [
 
 export default function PageShell() {
   return (
-    <div className='mx-auto flex min-h-screen max-w-2xl flex-col px-4 py-6'>
-      <header className='flex items-center justify-between'>
-        <p className='text-lg font-semibold'>{config.APP_NAME}</p>
+    <div className='mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6'>
+      <header className='flex flex-col items-center gap-3 sm:flex-row sm:justify-between'>
+        <p className='text-lg font-semibold whitespace-nowrap'>
+          {config.APP_NAME}
+        </p>
         <nav aria-label='Principal'>
-          <ul className='flex gap-2'>
+          <ul className='flex flex-wrap justify-center gap-1 sm:gap-2'>
             {LINKS.map(({ to, label }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   className={({ isActive }) =>
-                    `rounded-full px-4 py-2 text-sm ${isActive ? 'bg-surface-hover text-text' : 'text-text-muted hover:text-text'}`
+                    `rounded-full px-3 py-2 text-sm sm:px-4 ${isActive ? 'bg-surface-hover text-text' : 'text-text-muted hover:text-text'}`
                   }
                 >
                   {label}
