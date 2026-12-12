@@ -1,4 +1,4 @@
-# Pomo Space
+# Pomorbit
 
 Timer Pomodoro com tema espacial. Cada modo do timer tem a sua luz: o foco é um
 sol âmbar, a pausa curta é gelo e a pausa longa é rosa-aurora. A tela inteira
